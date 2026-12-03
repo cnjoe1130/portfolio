@@ -477,6 +477,26 @@ Jev 判断（意图/风险 0-9）→ 按话术生成候选 → 点选填入输�
         边界说明：白板动画渲染器不是这一轮做的。这一轮我产出的是<strong style="color:var(--fg)">分层规范、数据格式、任务包与验收层</strong>——让别人的渲染器画得像人，靠的是我这层的判断。
       </div>
     </div>
+
+    <!-- 10 -->
+    <div class="p">
+      <div class="p-h">
+        <h3>上海地铁票价比对 · 从被用户抓包到 SkillPay 上架售卖</h3>
+        <span class="tag live">商品可访问</span><span class="tag">数据工程</span>
+      </div>
+      <div class="p-m">离线单页工具 · 137,550 对 OD 里程表 · 2026.11.24-12.02 · SkillPay 买断制 ¥4.90</div>
+      <div class="p-d">
+        上海地铁 2026.12 调价，我做了一个任意两站的新旧票价 + 计次票省钱比对工具。真正的分水岭是上线后<strong>被用户报「票价和官方对不上」</strong>——我没有手调那个数据点，而是独立重建最短路径复算，定位到根因是<strong>米级里程口径差跨票价档位</strong>（全网 9.3% 的 OD 落在边界 ±0.3km 内）；然后用确定性脚本挂机跑 500+ 次官方查询反推里程表校准（含频控自适应降频与断点续跑），37 对官方实证钉死，其余临界区用「双答案 + 以官方为准」诚实呈现，<strong>拒绝用全局容差糊过去</strong>。
+      </div>
+      <div class="p-d" style="margin-top:14px">
+        12-02 把它做成商品上架支付宝 SkillPay：为过 512KB 单文件限制把里程表切片重构（逐字节 SHA1 对拍保证数据一字未动）、写消费者向 SKILL.md、脱敏扫描，提交后 4 分钟过审上架——<strong>从数据、产品到交易闭环全程一个人 + Agent 完成</strong>。
+      </div>
+      <div style="margin-top:20px">
+        <video controls preload="metadata" src="videos/metro-demo.mp4" style="width:100%;display:block;border:1px solid var(--fg10)"></video>
+        <div style="font-size:12px;letter-spacing:.14em;color:var(--fg40);margin-top:8px">产品演示（16 秒 · 三幕：比价 / 频次推荐重排 / 全网最长 ±0 梗）</div>
+      </div>
+      <a class="cta" href="https://skillpay.alipay.com/user/product?merchantId=2088402583502739&amp;productId=P0806000215897239" target="_blank" rel="noopener">→ SkillPay 商品页（可验证：已过 AI 付安全扫描）</a>
+    </div>
   </div>
 </section>
 
