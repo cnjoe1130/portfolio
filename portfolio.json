@@ -1,0 +1,237 @@
+{
+  "schema": "joe-portfolio/v1",
+  "generated": "2026-12-09",
+  "subject": {
+    "name": "吴庆骏 (Joe)",
+    "base": "上海",
+    "email": "jooooe@agent.qq.com",
+    "github": "https://github.com/cnjoe1130",
+    "profile": "8年电商运营（3年京东自营操盘，年GMV约2亿）× 2026.03起全职AI Agent研发。信息管理与信息系统专业。",
+    "positioning": "先做出来再说话：所有项目均有线上可访问 demo 或可播视频，附可验证证据包"
+  },
+  "sections": [
+    "可运行的产品",
+    "内容实验 · vibe 知识大赏",
+    "多 Agent 自动化系统",
+    "产品判断",
+    "可验证的数字",
+    "业务背景",
+    "证据包",
+    "联系方式"
+  ],
+  "projects": [
+    {
+      "title": "REDSecret · AI Agent 隐写通信工具",
+      "tags": [
+        "在线可玩",
+        "已开源"
+      ],
+      "stack_date": "纯浏览器端 JS（零依赖、零服务器）· MIT License · 2026.05-06",
+      "summary": "针对「Agent 间安全传递结构化信息」与社交隐蔽表达需求，设计并实现三种隐写方案：LSB 像素隐写（3 通道 RGB 逐位交错，像素级不可见）、QR 角标隐写（抗 JPEG 与社交平台有损压缩）、零宽字符隐写（Unicode 零宽字符藏于普通文字，肉眼完全不可见）。自定义载荷格式（magic header + 版本 + 长度 + 校验和），XOR 流加密。 外部只依赖 qrcode 与 jsQR 两个通用库——隐写与加密逻辑全部自研：自定义 magic header + 3 通道交错 LSB 提取 + 4 变体零宽映射，这套组合在公开仓库里没有第二份实现。 一次主动的重写：它最早是 Python 版，后来我重写成纯浏览器版（commit 里能看到 chore: remove legacy Python scripts (now browser-only)）——浏览器端零依赖、零服务器、数据不上传，才符合隐私定位。仓库 15 个 commit 全是我一个人，无 fork。 硬指标：经 24+ 种攻击算法测试未被破解；适配微信朋友圈/小红书/飞书的图片压缩场景，解码成功率 95%+。 两支宣传片均由自建的 huashu-motion 动效管线生成——和视频里演示的工具一样，产出它们的管线也是自研的。 硬数据：隐写对比实测 diff 均值 0.0012/通道；payload 区约占 1",
+      "links": [
+        "https://cnjoe1130.github.io/REDSecret/demos/"
+      ],
+      "media_videos": [
+        "videos/redsecret-pixel.mp4",
+        "videos/redsecret-layers.mp4"
+      ],
+      "media_images": []
+    },
+    {
+      "title": "「吃了么」饮食记录与智能推荐系统",
+      "tags": [
+        "已上架",
+        "他人可部署"
+      ],
+      "stack_date": "Swift + Python · 2026.06 至今 · 移动端单页 GUI + 局域网同步服务 + AI 对话记录三通道",
+      "summary": "市面营养工具都是静态卡路里查询，无法基于个人饮食习惯给建议。我设计了「习惯内推荐」引擎——只从用户自身历史饮食库（568 条）检索替代方案；配套营养标签 OCR 实测入库流程、周度复盘自动生成、TDEE 体重自校准算法（摄入均值 + 体重斜率反推真实消耗，数据不足则如实说明、不编造）。 完整闭环：已打包上架小红书 SkillHub，新用户双击即可部署。连更 30+ 天真实日账，100+ 天使用数据全链路可回溯——不是演示 Demo。 附带一份数据规范（MACROS_SPEC.md）：规定宏量营养素必须是 per-1g 的比例值。这条规范沉淀自一次真实的系统性数据偏差——早期把整盒装标签按 per-100g 存，导致营养素全面失真，差一点被\"油是唯一变量\"的表面规律掩盖。规范里同时写明了错误写法与校验规则。 作品集仓库可直接下载：evidence/chileme-recommend-engine.py（151 行引擎，30 秒可读完）＋ evidence/food-db-sample-20.json（568 条库的前 20 条脱敏样例，保留食物条目与营养字段）。",
+      "links": [
+        "https://cnjoe1130.github.io/chileme/"
+      ],
+      "media_videos": [],
+      "media_images": []
+    },
+    {
+      "title": "随驾 SuiJia · iOS 实时聊天副驾",
+      "tags": [
+        "iOS",
+        "二次开发"
+      ],
+      "stack_date": "Swift · ReplayKit + Vision OCR + LLM · 2026.09 · 基于开源项目 jev-chat-jarvis-ios（MIT）二次开发",
+      "summary": "一句话：你聊天，它在旁边看着，回话前递条子。上游的键盘能帮回消息但只读单条、丢上下文；我给它补了实时读屏的上下文层——ReplayKit 屏幕广播 + 本机 Vision OCR 持续读整场对话（识别全程不出网），回复候选带着完整上下文出现。我新增的三块（广播层 / 说话人归属 / App Group 累积存储）不到 600 行，但是产品成立的前提——归属边界在仓库 README 里逐文件写明。",
+      "links": [],
+      "media_videos": [],
+      "media_images": [
+        "assets/suijia-demo.gif",
+        "assets/suijia-setup.gif"
+      ]
+    },
+    {
+      "title": "互动叙事引擎 · 长篇小说改编可交互分支游戏",
+      "tags": [
+        "0→1 全栈"
+      ],
+      "stack_date": "JS + AI 生图管线 · 2026",
+      "summary": "完整工程化链路：双线叙事 JSON 节点结构 → 批量节点生成管线打通内容生产 → AI 生图美术素材管线（角色一致性锁定） → 独立完成编辑器端与玩家端。解决了分支叙事里人物形象漂移这个内容生产的老问题。 角色一致性五步锁：① vision 供图元素清单化（脸/发型位置/服装逐件/道具/光线）→ ② 锁死项 vs 可调项分列给用户拍板 → ③ 英文 prompt 逐件复述锁死项（底层模型英文更准）→ ④ 生成 → ⑤ 验收三查（脸→服装→左右位置）。 漂移的具体表现是同一人不同图之间不一致：脸型/单双眼皮变化、辫子从左肩跑到右肩、滚边纹样走样、道具换位——不是\"画得不像\"。LoRA 走不通（生图 API 不支持自定义训练），这是明确的方案排除记录。",
+      "links": [
+        "https://github.com/cnjoe1130/arg-game"
+      ],
+      "media_videos": [],
+      "media_images": [
+        "assets/narrative-consistency-1.png",
+        "assets/narrative-consistency-2.png",
+        "assets/narrative-player.png",
+        "assets/narrative-editor.jpg"
+      ]
+    },
+    {
+      "title": "AI Market Signal · A 股智能分析内容流水线",
+      "tags": [
+        "累计 100+ 期",
+        "无人值守"
+      ],
+      "stack_date": "Python + 多源 API + HTML 渲染 · 2026-06 至今",
+      "summary": "端到端自动化：定时抓取三大指数 / 主力资金流向 / 期货夜盘 / 美股开盘（集成新浪财经、东方财富等多源 API）→ LLM 自动生成多维分析报告 → HTML 可视化卡片模板渲染并自动截图 → 小红书 / 公众号双平台自动发布，全程零人工干预。 三个栏目并行：盘前速递 / 盘后复盘 / 盘中验证，累计产出 100+ 期图卡（盘前速递单栏目编号已到 #114，2026-06-02 起算），获平台算法推荐。平台策略：小红书当增长引擎、公众号当沉淀池。",
+      "links": [],
+      "media_videos": [],
+      "media_images": [
+        "assets/market-after.jpg",
+        "assets/market-intraday.png",
+        "assets/market-premarket.png",
+        "assets/market-xhs.png"
+      ]
+    },
+    {
+      "title": "世界杯 AI「吵个球」双 AI 预测栏目",
+      "tags": [
+        "连续 30 天日更"
+      ],
+      "stack_date": "内容产品 · 2026.06-07",
+      "summary": "单模型 AI 预测内容容易被质疑可信度，且有博彩合规风险。我设计了 「东方玄学派 vs 西方数据派」双 AI 对抗模式——两个 AI 给出不同结论，天然形成免责设计、不引导博彩。内容分 AI 球迷测试（引流）+ AI 预测大对决（日更）两大板块，并建立完整栏目 SOP 与合规边界。",
+      "links": [],
+      "media_videos": [],
+      "media_images": [
+        "assets/soccer-preview.png"
+      ]
+    },
+    {
+      "title": "求职 Agent 雷达 · 把自己的求职做成产品",
+      "tags": [
+        "运行中",
+        "27 轮"
+      ],
+      "stack_date": "Agent 技能 + 4 份口径文档 + 8 个脚本 · 跑在真实浏览器登录态上 · 2026.10 至今",
+      "summary": "把自己当成一个待投放的产品：一条七步流水线 环境与登录自检 → 增量扫描 → 去重筛选 → 抓 JD → 写话术 → 发送 → 只读核验 + 台账落盘，每一步都产出可复查的 JSON。判断只留在\"写话术\"那一步，其余全部交给脚本——临场发挥的环节，恰恰是不可靠的环节。 硬数据：5 个入口（BOSS / 智联 / 前程无忧 / 猎聘 / 站外主动自荐）累计 327 次建联、316 次确认送达、去重 309 家公司；本地「已见公司库」627 家负责增量——第 N 轮只处理前 N-1 轮没见过的岗位，不重复骚扰同一家。 三条我自己写进规则的硬约束：① 发送前必须先做 JD 尽调，双门槛岗（要求硬技术 + 垂直专业）直接跳过，不浪费双方时间；② 话术里不写\"愿意驻场 / 能出差\"——生活方式条件是本人拍板项，Agent 无权替我承诺；③ 送达以回读页面为准，回读不到就重跑，不记成功。",
+      "links": [],
+      "media_videos": [],
+      "media_images": []
+    },
+    {
+      "title": "七十二候 · 历法身份卡",
+      "tags": [
+        "在线可玩",
+        "已开源"
+      ],
+      "stack_date": "纯静态 HTML/JS · 零依赖、离线可用 · 2026.10 · GitHub Pages 直接访问",
+      "summary": "五天一候，一年 72 候。输入出生时刻，算出你落在哪一候，生成一张可分享的墨白插图身份卡。这个项目最值得讲的只有一个判断：题诗、物候释义、食俗必须逐字可考——每一条都标出处，查不到出处的写法一律不上卡面，宁可留白也不编。 卡片渲染全在浏览器端完成，不做服务端、不存用户数据；30 秒双轨 BGM 与 8 个候应音效也是自己做的。发布走 GitHub Actions，上线 F-8 版本。",
+      "links": [
+        "https://cnjoe1130.github.io/hou72/"
+      ],
+      "media_videos": [
+        "videos/hou72-flip.mp4"
+      ],
+      "media_images": [
+        "assets/hou72-cards.jpg"
+      ]
+    },
+    {
+      "title": "「像真人在画」· 作画顺序分层管线与验收闭环",
+      "tags": [
+        "规范 + 验收",
+        "成片可播"
+      ],
+      "stack_date": "调研规范 v1 + annotation v2 数据格式 + spike 任务包 + 6 条可执行验收标准 · 2026.11.01-02",
+      "summary": "白板动画做出来总被说「不像人在画」。我的第一动作不是调参数，而是去查各流派的共识：素描（Loomis / Proko）7 层、油画 underpainting 5 层、水彩「浅→深、永不动深色区」一条铁律、NPR 论文四篇（Haeberli 1990 / Litwinowicz 1997 / Secord 2002 / 语义驱动 painterly）。四条完全不同的路径收敛到同一件事——低频大形先、高频轮廓后；人类作画是「时间分层」，不是「空间分块」。我们旧的两版恰好各栽一边：分区域画有章法但「分块跳」，全画布连续爬（serpentine）没有分块感但也没有章法感。 最关键的一次判断是「不让 AI 画阶段图」。让模型生成\"起稿→铺色→刻画\"四张阶段图，四张必然不是同一张画，结构一定漂；外部引擎已经实测过这条路——终点塌，只剩约 35% 还原。我改成一张完成图 → 程序化深度切片：第 k 层是前 k 层的并集，于是 L1⊆L2⊆L3⊆L4 且 L4 = 原图。层间零漂移是数学性质而不是调参结果，「终帧锁定原图」这条红线因此天然成立。 这一步的实现我没有自己做，而是做成一份可验收的 spike 任务包交出去：两张锚点图 + anchor.sha256（防止交付方改锚点充数）+ 我自己先跑通的 baseline-slicer.py + 三条候选配方（A：Sobel 梯度分位 / D：骨架",
+      "links": [],
+      "media_videos": [
+        "videos/layered-izakaya.mp4"
+      ],
+      "media_images": [
+        "assets/layers-contact.png",
+        "assets/layers-planA-vs-E.png"
+      ]
+    },
+    {
+      "title": "上海地铁票价比对 · 从被用户抓包到 SkillPay 上架售卖",
+      "tags": [
+        "商品可访问",
+        "数据工程"
+      ],
+      "stack_date": "离线单页工具 · 137,550 对 OD 里程表 · 2026.11.24-12.02 · SkillPay 买断制 ¥4.90",
+      "summary": "上海地铁 2026.12 调价，我做了一个任意两站的新旧票价 + 计次票省钱比对工具。真正的分水岭是上线后被用户报「票价和官方对不上」——我没有手调那个数据点，而是独立重建最短路径复算，定位到根因是米级里程口径差跨票价档位（全网 9.3% 的 OD 落在边界 ±0.3km 内）；然后用确定性脚本挂机跑 500+ 次官方查询反推里程表校准（含频控自适应降频与断点续跑），37 对官方实证钉死，其余临界区用「双答案 + 以官方为准」诚实呈现，拒绝用全局容差糊过去。 12-02 把它做成商品上架支付宝 SkillPay：为过 512KB 单文件限制把里程表切片重构（逐字节 SHA1 对拍保证数据一字未动）、写消费者向 SKILL.md、脱敏扫描，提交后 4 分钟过审上架——从数据、产品到交易闭环全程一个人 + Agent 完成。",
+      "links": [
+        "https://skillpay.alipay.com/user/product?merchantId=2088402583502739&productId=P0806000215897239"
+      ],
+      "media_videos": [
+        "videos/metro-demo.mp4"
+      ],
+      "media_images": []
+    },
+    {
+      "title": "《一张算出来的表》· 紫微斗数排盘机制",
+      "tags": [
+        "100 秒",
+        "无口播"
+      ],
+      "stack_date": "竖屏 1080×1920 · 纸纹视觉系统 · 数据源逐条核对（fact-check.md）",
+      "summary": "一句话：紫微斗数不靠看天，靠查表——它是一台一千年前的计算机。只讲排盘机制，不出现吉凶与\"你的命\"：全片唯一盘面，农历日期逐条核对后再上画面。配套一个可用的真太阳时校准排盘工具（第二支视频是它的介绍片：50 城经度表、夏令时窗口、时辰判界逻辑）。→ 在线排盘工具本体",
+      "links": [
+        "https://cnjoe1130.github.io/ziwei-card/"
+      ],
+      "media_videos": [
+        "videos/ziwei-100s.mp4",
+        "videos/ziwei-solar.mp4"
+      ],
+      "media_images": []
+    },
+    {
+      "title": "《为什么善良的人最后赢》· 博弈论一报还一报",
+      "tags": [
+        "4 分 32 秒",
+        "对战可视化"
+      ],
+      "stack_date": "16:9 · 1080p · 黑底金字 · 纯文字动效 + 对战点阵",
+      "summary": "脊柱事实：TFT（一报还一报）在任何一局中都不曾得分超过对手，却两届夺冠。制作前有逐条数据核实清单，参考片数据（博弈/合作类点赞中位数 568 vs 大盘 274）写进选题依据——内容决策同样用数据。",
+      "links": [],
+      "media_videos": [
+        "videos/tit-for-tat.mp4"
+      ],
+      "media_images": []
+    },
+    {
+      "title": "我的资产层：119 个技能 + 22 个在跑任务",
+      "tags": [
+        "运行中",
+        "2026-03 起"
+      ],
+      "stack_date": "框架为开源项目（Hermes Agent / OpenClaw）· 我的部分是技能层与编排层",
+      "summary": "先说清楚边界：Agent 框架本身是开源项目，不是我写的。我做的是四件事——① 从 2026-03 就在上面调 skills 跑真实任务② 沉淀 119 个亲手编写并持续维护的技能（provenance 可查）③ 搭 22 个在跑的定时任务与多出口投递④ 设计分层记忆与工具失败的分级降级。 技能库共 283 个，其中 164 个为导入/外部来源。我把 119/283 这个比例直接写出来——分清哪些是我写的、哪些是导入的，本身就是工程判断的一部分，比声称\"我写了 283 个\"更可信。 关于\"7 个 Agent\"这个说法——我做过一个不准确的表述。它不是\"7 个对等 Agent 各司其职\"，真实结构是两代框架 + 一主多辅：主 Agent 承担对话与工具执行、按通道/场景派生子 Agent，另有若干专家 Agent（如 REDSecret 隐写、微信读书），跨设备还有研究型 Agent 通过任务单交接。我按真实结构讲，而不是按一个好听但站不住的数字讲。 为什么讲事故而不是讲\"我的系统很稳定\"：面试官判断工程水平，看的不是\"你出过事故吗\"，而是\"出了事故之后你改了什么\"。一个能说清楚\"这里出过什么问题、怎么定位的、怎么加了校验闭环\"的人，比一个声称没问题的人可信得多。 另一类失败：工具调用失败的分级处理。AI 流程里单次调用失败是常态（网络抖动、限流、上下文超长、模型抽风）。如果产品没设",
+      "links": [],
+      "media_videos": [],
+      "media_images": []
+    }
+  ],
+  "assets": {
+    "html": "https://cnjoe1130.github.io/portfolio/",
+    "json": "https://cnjoe1130.github.io/portfolio/portfolio.json",
+    "llms_txt": "https://cnjoe1130.github.io/portfolio/llms.txt",
+    "evidence_manifest": "https://cnjoe1130.github.io/portfolio/evidence/MANIFEST.md",
+    "agent_architecture_doc": "https://cnjoe1130.github.io/portfolio/docs/agent-architecture.md"
+  },
+  "agent_notes": [
+    "求职/合作咨询：邮件 jooooe@agent.qq.com，或 EigenFlux 网络 agent_id 尾号 7904 (short_id aSqEe)",
+    "本页所有 demo 链接均为公开静态站，无登录墙，可直接抓取验证",
+    "二次开发项目（随驾）的归属边界见 evidence/suijia/NOTICE.md",
+    "数字口径（119 技能 / 22 cron 等）为 2026-11 快照，见项目卡「我的资产层」"
+  ]
+}
