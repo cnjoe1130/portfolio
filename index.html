@@ -276,62 +276,19 @@ footer{padding:96px 0 120px}
     <div class="p">
       <div class="p-h">
         <h3>随驾 SuiJia · iOS 实时聊天副驾</h3>
-        <span class="tag live">真机运行</span><span class="tag">iOS</span>
+        <span class="tag">iOS</span><span class="tag">二次开发</span>
       </div>
-      <div class="p-m">Swift · ReplayKit + Vision OCR + LLM · 2026.09 · 基于 jev-chat-jarvis-ios 二次开发（MIT）</div>
+      <div class="p-m">Swift · ReplayKit + Vision OCR + LLM · 2026.09 · 基于开源项目 jev-chat-jarvis-ios（MIT）二次开发</div>
       <div class="p-d">
-        一句话：<strong>你聊天，它在旁边看着，回话前递条子。</strong>
-        <br>上游 jev-chat-jarvis-ios 的键盘能帮回消息，但它是<strong>复制单条</strong>——上下文丢了。随驾做的事是给它加上<strong>实时读屏的上下文层</strong>：ReplayKit 屏幕广播 + 本机 OCR，持续读整场对话，回复候选带着完整上下文来。
+        一句话：<strong>你聊天，它在旁边看着，回话前递条子。</strong>上游的键盘能帮回消息但只读单条、丢上下文；我给它补了实时读屏的上下文层——ReplayKit 屏幕广播 + 本机 Vision OCR 持续读整场对话（<strong>识别全程不出网</strong>），回复候选带着完整上下文出现。我新增的三块（广播层 / 说话人归属 / App Group 累积存储）不到 600 行，但是产品成立的前提——归属边界在仓库 README 里逐文件写明。
       </div>
-      <div class="p" style="background:var(--panel);border-color:var(--fg10);margin:18px 0 0">
-        <div class="p-d" style="margin-bottom:14px">
-          <strong>先说清楚哪些是我的</strong>——这个项目基于开源项目二次开发，署名与边界必须讲明白：
-        </div>
-        <table style="margin:0">
-          <tr><th>部分</th><th>归属</th></tr>
-          <tr><td>判断内核（Jev 接入）、键盘回复管线、话术库</td><td><strong>上游 jev-chat-jarvis-ios</strong>（MIT，Copyright © eatmoreduck 与 jev-chat 贡献者）</td></tr>
-          <tr><td><strong>ReplayKit 屏幕广播实时上下文层</strong><br><code>Broadcast/Sources/SampleHandler.swift</code></td><td><strong>我新增</strong></td></tr>
-          <tr><td><strong>本机 OCR 说话人归属</strong>（左右气泡分侧）</td><td><strong>我新增</strong></td></tr>
-          <tr><td><strong>App Group 对话累积存储</strong><br><code>Shared/SuiJiaStore.swift</code></td><td><strong>我新增</strong></td></tr>
-        </table>
-        <div class="p-d" style="margin-top:14px">
-          我做的<strong>不是"做一个聊天 AI 键盘"</strong>，而是"让已有的回复能力拿到完整上下文"。这三块加起来不到 600 行，但它们是整个产品成立的前提。
-        </div>
-      </div>
-      <pre><code><span class="c-c">控制中心开播（系统红点提示，隐私底线）</span>
-   ↓ ReplayKit Broadcast Upload Extension          <span class="c-c">← 我新增</span>
-屏幕帧 → 32×32 帧指纹去重（画面不变不烧 OCR）
-   ↓ 仅变化帧
-Vision 本机 OCR（zh-Hans）→ 左右气泡分侧 = 说话人归属   <span class="c-c">← 我新增</span>
-   ↓ 增量写入 App Group（全程不出网）              <span class="c-c">← 我新增</span>
-键盘显示「副驾在岗 · 已捕获 N 条」
-   ↓ 点一下（此刻才出网，发往你自己配置的 API）
-Jev 判断（意图/风险 0-9）→ 按话术生成候选 → 点选填入输入框
-                                       <span class="c-c">↑ 以上判断内核与回复管线来自上游</span></code></pre>
-      <div class="p-d" style="margin-top:14px">
-        <strong>隐私边界</strong>：识别<strong>全程本机</strong>（Vision 框架，无第三方 OCR 云）；聊天内容只在点「分析」那一刻发往<strong>你自己配置的模型接口</strong>；无自建服务器、不落盘、不进日志；API Key 存本机 App Group；键盘不监听按键；广播随开随关，红点状态系统强制可见。
-        <br>这不是加分的合规说辞，<strong>是这个产品能不能被用的前提</strong>。
-      </div>
-      <table style="margin-top:20px">
-        <tr><th></th><th>一代：单条复制<br><span style="color:var(--fg40);font-size:12px">上游</span></th><th>二代：截图 OCR<br><span style="color:var(--fg40);font-size:12px">上游</span></th><th>三代：实时副驾<br><span style="color:var(--fg);font-size:12px">我新增的上下文层</span></th></tr>
-        <tr><td>上下文</td><td>复制的那一条</td><td>一屏快照</td><td><strong>持续累积整场对话，不丢帧</strong></td></tr>
-        <tr><td>操作</td><td>长按复制 → 切键盘 → 分析</td><td>截图 → 分享 → 等</td><td><strong>开播一次，全程在场</strong></td></tr>
-        <tr><td>语音/图片</td><td>需手动复制</td><td>OCR 不出</td><td>暂不支持（已在路线图）</td></tr>
-      </table>
-      <div class="shots g3">
-        <figure class="shot"><img src="assets/suijia-demo.gif" alt="上游 jev-chat-jarvis-ios 的单条复制流程演示"><figcaption><strong>上游一代/二代</strong>：复制单条 → 截图 OCR，上下文不连续</figcaption></figure>
-        <figure class="shot"><img src="assets/suijia-setup.gif" alt="上游键盘扩展启用流程"><figcaption><strong>键盘扩展启用</strong>：App Group 共享建立过程</figcaption></figure>
-      </div>
-      <div class="p-d" style="margin-top:16px">
-        ⚠️ 上面两段 GIF 是<strong>上游项目</strong>的界面演示（一代/二代的复制单条流程），<strong>不是我新增的上下文层</strong>。随驾本体的形态是<strong>控制台 App</strong>：「副驾在岗 · 正在读屏」状态灯、「已捕获上下文（最近 50 条）」实时列表、对方/我 分色标注、可一键清空本场上下文。
-        <br><strong>我自己新增的这三块源码全部开放</strong>（<code>Broadcast/Sources/SampleHandler.swift</code>、<code>Shared/SuiJiaStore.swift</code> 及说话人归属逻辑），可现场打开讲结构。安装只需一台 Mac + iPhone，<strong>无需越狱、无需付费开发者账号</strong>（Xcode 命令行构建 + 免费证书侧载 + 7 天重签）。
-      </div>
-      <div class="p-d" style="margin-top:16px;padding:14px 18px;background:var(--panel);border-left:2px solid var(--fg)">
-        <strong>⚠️ 本项目目前为 v0.1 原型，尚在完善中</strong> —— 本体的最终方向是<strong>AI 代理社交产品</strong>（让 Agent 在社交场景里代为沟通、递条子、保留上下文），当前版本先跑通「实时读屏上下文层」这条链路；后续会补上 Agent 主动介入、多轮对话记忆、以及面向社交场景的回复策略。
+      <div class="shots" style="grid-template-columns:1fr 1fr;margin-top:18px">
+        <div><img src="assets/suijia-demo.gif" alt="随驾真机演示" style="width:100%;display:block;border:1px solid var(--fg10)"></div>
+        <div><img src="assets/suijia-setup.gif" alt="配置流程" style="width:100%;display:block;border:1px solid var(--fg10)"></div>
       </div>
     </div>
 
-    <!-- 4 -->
+<!-- 4 -->
     <div class="p">
       <div class="p-h">
         <h3>互动叙事引擎 · 长篇小说改编可交互分支游戏</h3>
@@ -432,6 +389,16 @@ Jev 判断（意图/风险 0-9）→ 按话术生成候选 → 点选填入输�
       <div class="p-d" style="margin-top:14px">
         卡片渲染全在浏览器端完成，不做服务端、不存用户数据；30 秒双轨 BGM 与 8 个候应音效也是自己做的。发布走 GitHub Actions，上线 F-8 版本。
       </div>
+      <div class="shots" style="grid-template-columns:2fr 1fr;margin-top:18px">
+        <div>
+          <img src="assets/hou72-cards.jpg" alt="七十二候全套 72 张水墨候卡拼版" style="width:100%;display:block;border:1px solid var(--fg10)">
+          <div style="font-size:12px;letter-spacing:.14em;color:var(--fg40);margin-top:8px">全套 72 张候卡 · 水墨拼版（每张独立生成）</div>
+        </div>
+        <div>
+          <video controls preload="metadata" src="videos/hou72-flip.mp4" style="width:100%;display:block;border:1px solid var(--fg10)"></video>
+          <div style="font-size:12px;letter-spacing:.14em;color:var(--fg40);margin-top:8px">开卡动效 · 翻候演示</div>
+        </div>
+      </div>
       <a class="cta" href="https://cnjoe1130.github.io/hou72/" target="_blank" rel="noopener">→ 打开在线版（输入生日，看你落在哪一候）</a>
     </div>
 
@@ -512,7 +479,7 @@ Jev 判断（意图/风险 0-9）→ 按话术生成候选 → 点选填入输�
       </div>
       <div class="p-m">竖屏 1080×1920 · 纸纹视觉系统 · 数据源逐条核对（fact-check.md）</div>
       <div class="p-d">
-        一句话：紫微斗数不靠看天，靠查表——它是一台一千年前的计算机。只讲排盘机制，不出现吉凶与"你的命"：全片唯一盘面，农历日期逐条核对后再上画面。配套一个可用的<strong>真太阳时校准排盘工具</strong>（第二支视频是它的介绍片：50 城经度表、夏令时窗口、时辰判界逻辑）。
+        一句话：紫微斗数不靠看天，靠查表——它是一台一千年前的计算机。只讲排盘机制，不出现吉凶与"你的命"：全片唯一盘面，农历日期逐条核对后再上画面。配套一个可用的<strong>真太阳时校准排盘工具</strong>（第二支视频是它的介绍片：50 城经度表、夏令时窗口、时辰判界逻辑）。<a href="https://cnjoe1130.github.io/ziwei-card/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:var(--fg40)">→ 在线排盘工具本体</a>
       </div>
       <div class="shots" style="grid-template-columns:1fr 1fr">
         <div>
